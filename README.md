@@ -6,13 +6,14 @@
 
 Built with **.NET 10 Clean Architecture (CQRS · EF Core · Dapper)**, **SQL Server Row-Level Security**, **Microsoft RulesEngine**, **React 19 + Redux Toolkit**, **SignalR**, **Azurite Blob Storage**, and a custom **Bootstrap 6.0 Design System (`@oceanslate/ui`)**.
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](LICENSE)
 [![.NET 10](https://img.shields.io/badge/.NET-10.0-512BD4?style=flat-square&logo=dotnet)](#architecture)
 [![React 19](https://img.shields.io/badge/React-19-087EA4?style=flat-square&logo=react)](#architecture)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=flat-square&logo=typescript)](#architecture)
-[![Bootstrap 6](https://img.shields.io/badge/Bootstrap-6.0--alpha.2-7952B3?style=flat-square&logo=bootstrap)](#design-system)
+[![Bootstrap 6](https://img.shields.io/badge/Bootstrap-6.0--alpha.2-7952B3?style=flat-square&logo=bootstrap)](#why-vynqor-stands-out)
 [![Tests](https://img.shields.io/badge/Tests-51%20xUnit%20%2B%2033%20Vitest-2EA44F?style=flat-square)](#verification--testing)
 
-[Product Documentation](docs/README.md) · [Feature Specs (14 Modules)](docs/features/01-platform-multi-tenancy-and-auth.md) · [Storybook Design System (73 Components)](docs/storybook/README.md) · [Quick Start](#quick-start)
+[Product Documentation](docs/README.md) · [Feature Specs (14 Modules)](docs/features/01-platform-multi-tenancy-and-auth.md) · [Storybook Design System (73 Components)](docs/storybook/README.md) · [Contributing](CONTRIBUTING.md) · [Quick Start](#quick-start)
 
 </div>
 
@@ -94,7 +95,7 @@ Every module is documented with endpoints, CQRS handlers, entities, business rul
 - **Node.js 22+**, **.NET 10 SDK**, **SQL Server** (`Server=localhost;Database=TestDB;Integrated Security=True`)
 - **Azurite** (local storage emulator on `127.0.0.1:10000`, e.g. via `docker compose -f docker-compose.azurite.yml up -d` or global `azurite`)
 
-### 2. Install & Launch Services
+### 2. Run Locally (Development)
 
 ```powershell
 # 1. Install monorepo JS workspaces (storybook/ + ui/)
@@ -111,7 +112,17 @@ npm run dev:ui
 npm run dev:storybook
 ```
 
-### 3. Seeded Demo Accounts
+### 3. Run via Full Docker Compose Stack
+
+```powershell
+cp .env.example .env
+# Edit .env with your MSSQL_SA_PASSWORD and AUTH_SIGNING_KEY
+docker compose up --build
+```
+
+> Enable **GitHub Pages** (`Settings -> Pages -> Source: GitHub Actions`) to auto-publish the live `@oceanslate/ui` Storybook catalog from [.github/workflows/storybook-pages.yml](.github/workflows/storybook-pages.yml).
+
+### 4. Seeded Demo Accounts
 
 | Portal / Company | Workspace Code | Username | Password | Role |
 | --- | --- | --- | --- | --- |
@@ -134,3 +145,11 @@ npm test
 npm run build:ui
 npm run build:storybook
 ```
+
+---
+
+## Contributing & License
+
+- Contributions are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) and [AGENTS.md](AGENTS.md) for monorepo standards.
+- Security guidelines & production hardening: [SECURITY.md](SECURITY.md).
+- Released under the [MIT License](LICENSE).

@@ -1,0 +1,19 @@
+name: Feature Request
+description: Propose a new HRMS module, policy rule, or @oceanslate/ui component
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Business Use Case
+      description: Describe the HR workflow or design-system need.
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed Design (`storybook` -> `api` -> `ui`)
+      description: Which components, endpoints, and permissions would this introduce?
+    validations:
+      required: true

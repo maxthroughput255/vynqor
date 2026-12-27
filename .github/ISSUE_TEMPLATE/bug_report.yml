@@ -1,0 +1,39 @@
+name: Bug Report
+description: Report a bug in Vynqor UI, API, or Storybook components
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Affected Workspace
+      options:
+        - UI (ui/)
+        - Backend API (api/)
+        - Design System / Storybook (storybook/)
+        - Multi-Tenancy / Security
+        - Documentation
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Describe the Bug
+      description: Clear summary of what happened vs what you expected.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      placeholder: |
+        1. Sign in to workspace '...'
+        2. Navigate to '/...'
+        3. Click '...'
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: "OS, Node version, .NET SDK version, Browser"

@@ -30,7 +30,8 @@ services:
     environment:
       ASPNETCORE_ENVIRONMENT: Production
       ConnectionStrings__HrmsSqlServer: "Server=sqlserver,1433;Database=TestDB;User Id=sa;Password=${MSSQL_SA_PASSWORD};TrustServerCertificate=True;"
-      Storage__BlobConnectionString: "${STORAGE_BLOB_CONNECTION_STRING:-UseDevelopmentStorage=true}"
+      BlobStorage__ConnectionString: "${BLOB_STORAGE_CONNECTION_STRING:-DefaultEndpointsProtocol=http;AccountName=devstoreaccount1;AccountKey=Eby8vdM02xNOcqFlqUwJPLlmEtlCDXJ1OUzFT50uSRZ6IFsuFq2UVErCz4I6tq/K1SZFPTOtr/KBHBeksoGMGw==;BlobEndpoint=http://azurite:10000/devstoreaccount1;}"
+      Auth__SigningKey: "${AUTH_SIGNING_KEY:-VynqorComposeDemoSigningKey-ChangeInProduction-2026}"
     ports:
       - "5022:8080"
 
