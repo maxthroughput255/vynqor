@@ -12,7 +12,7 @@ Built with **.NET 10 Clean Architecture (CQRS · EF Core · Dapper)**, **SQL Ser
 [![Bootstrap 6](https://img.shields.io/badge/Bootstrap-6.0--alpha.2-7952B3?style=flat-square&logo=bootstrap)](#design-system)
 [![Tests](https://img.shields.io/badge/Tests-51%20xUnit%20%2B%2033%20Vitest-2EA44F?style=flat-square)](#verification--testing)
 
-[Product Documentation](docs/README.md) · [Feature Specs (14 Modules)](docs/features/01-platform-multi-tenancy-and-auth.md) · [Quick Start](#quick-start)
+[Product Documentation](docs/README.md) · [Feature Specs (14 Modules)](docs/features/01-platform-multi-tenancy-and-auth.md) · [Storybook Design System (73 Components)](docs/storybook/README.md) · [Quick Start](#quick-start)
 
 </div>
 

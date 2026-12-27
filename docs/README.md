@@ -45,7 +45,7 @@
 | 11 | Lifecycle Checklists, Document Vault & E-Sign Packets | `/lifecycle`, `/documents` | Core | [11-onboarding-lifecycle-and-document-vault.md](features/11-onboarding-lifecycle-and-document-vault.md) |
 | 12 | IT Assets, LMS Training, HR Helpdesk/Wiki & Engagement | `/assets`, `/training`, `/helpdesk`, `/engagement` | Core | [12-assets-training-helpdesk-and-engagement.md](features/12-assets-training-helpdesk-and-engagement.md) |
 | 13 | Users, RBAC Roles, RulesEngine Policy, Webhooks & Audit | `/users`, `/roles`, `/audit`, `/webhooks`, `/settings` | Core | [13-users-roles-audit-webhooks-and-policy.md](features/13-users-roles-audit-webhooks-and-policy.md) |
-| 14 | `@oceanslate/ui` Design System, Themes & Responsive Shell | `/appearance`, Storybook `:6006` | Core | [14-design-system-and-theming.md](features/14-design-system-and-theming.md) |
+| 14 | `@oceanslate/ui` Design System, Themes & Responsive Shell | `/appearance`, Storybook `:6006` | Core | [14-design-system-and-theming.md](features/14-design-system-and-theming.md) · [Storybook Visual Catalog (73 Shots)](storybook/README.md) |
 
 ---
 
