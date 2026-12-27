@@ -1,0 +1,44 @@
+# Dependencies & Node workspaces
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Frontend build outputs
+dist/
+storybook-static/
+.vite/
+coverage/
+
+# .NET build & test artifacts
+bin/
+obj/
+TestResults/
+*.user
+*.suo
+*.cache
+.vs/
+
+# Local storage emulator & databases
+.azurite/
+*.mdf
+*.ldf
+*.db
+*.sqlite
+
+# Environment & local overrides
+.env
+.env.*
+!.env.example
+appsettings.Local.json
+appsettings.*.local.json
+
+# Logs, OS & editor temp files
+*.log
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json

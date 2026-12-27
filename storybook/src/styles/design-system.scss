@@ -1,0 +1,260 @@
+// Design System Theme Entry Point (Bootstrap 6.0 + Inter + Ocean Slate Palette)
+// Palette:
+//   #1B262C -> Dark / Body Text / Headings / Inverse / Dark Mode Base
+//   #0F4C75 -> Primary
+//   #3282B8 -> Secondary / Accent
+//   #BBE1FA -> Light Tint / Subtle Surfaces
+
+@use "bootstrap/scss/bootstrap" with (
+  $blue: #0F4C75,
+  $cyan: #3282B8,
+  $indigo: #3282B8,
+  $gray: #526470,
+
+  $root-tokens: (
+    --ds-ink: #1B262C,
+    --ds-primary: #0F4C75,
+    --ds-secondary: #3282B8,
+    --ds-ice: #BBE1FA,
+
+    --body-font-family: "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
+    --body-font-size: 0.875rem,
+    --body-line-height: 1.5,
+    --small-font-size: 0.8125rem,
+    --heading-font-family: "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
+    --heading-font-weight: 700,
+    --heading-color: light-dark(#1B262C, #EBF6FD),
+
+    --link-color: light-dark(#0F4C75, #BBE1FA),
+    --link-hover-color: light-dark(#1B262C, #FFFFFF),
+
+    --border-color: light-dark(#D3E7F5, #2C3D47),
+    --border-color-translucent: light-dark(rgb(27 38 44 / 14%), rgb(187 225 250 / 16%)),
+
+    --shadow-color: #1B262C,
+    --focus-ring-color: light-dark(rgb(50 130 184 / 45%), rgb(187 225 250 / 55%)),
+    --control-checked-bg: #0F4C75,
+    --control-active-bg: #0F4C75,
+    --btn-input-font-weight: 500,
+    --btn-input-font-size: 0.875rem,
+    --btn-input-sm-font-size: 0.8125rem,
+    --btn-input-xs-font-size: 0.75rem,
+  ),
+
+  $theme-colors: (
+    "primary": (
+      "base": #0F4C75,
+      "fg": light-dark(#0F4C75, #BBE1FA),
+      "fg-emphasis": light-dark(#1B262C, #FFFFFF),
+      "bg": light-dark(#0F4C75, #3282B8),
+      "bg-subtle": light-dark(#BBE1FA, #16364D),
+      "bg-muted": light-dark(#98D0F7, #1F4A68),
+      "border": light-dark(#3282B8, #3282B8),
+      "focus-ring": light-dark(rgb(15 76 117 / 42%), rgb(187 225 250 / 55%)),
+      "contrast": #FFFFFF
+    ),
+    "secondary": (
+      "base": #3282B8,
+      "fg": light-dark(#0F4C75, #BBE1FA),
+      "fg-emphasis": light-dark(#1B262C, #FFFFFF),
+      "bg": #3282B8,
+      "bg-subtle": light-dark(#E3F2FD, #233845),
+      "bg-muted": light-dark(#BBE1FA, #2B4B61),
+      "border": light-dark(#8EC5EB, #3282B8),
+      "focus-ring": light-dark(rgb(50 130 184 / 45%), rgb(187 225 250 / 55%)),
+      "contrast": #FFFFFF
+    ),
+    "accent": (
+      "base": #3282B8,
+      "fg": light-dark(#3282B8, #BBE1FA),
+      "fg-emphasis": light-dark(#0F4C75, #FFFFFF),
+      "bg": #3282B8,
+      "bg-subtle": light-dark(#BBE1FA, #1D3E57),
+      "bg-muted": light-dark(#95CEF7, #275375),
+      "border": light-dark(#3282B8, #63A6D4),
+      "focus-ring": light-dark(rgb(50 130 184 / 45%), rgb(187 225 250 / 55%)),
+      "contrast": #FFFFFF
+    ),
+    "info": (
+      "base": #BBE1FA,
+      "fg": light-dark(#0F4C75, #BBE1FA),
+      "fg-emphasis": light-dark(#1B262C, #FFFFFF),
+      "bg": #BBE1FA,
+      "bg-subtle": light-dark(#E8F5FE, #1B3344),
+      "bg-muted": light-dark(#BBE1FA, #25465D),
+      "border": light-dark(#7BC1EE, #3282B8),
+      "focus-ring": light-dark(rgb(50 130 184 / 40%), rgb(187 225 250 / 55%)),
+      "contrast": #1B262C
+    ),
+    "inverse": (
+      "base": #1B262C,
+      "fg": light-dark(#1B262C, #BBE1FA),
+      "fg-emphasis": light-dark(#1B262C, #FFFFFF),
+      "bg": light-dark(#1B262C, #BBE1FA),
+      "bg-subtle": light-dark(#E6EFF5, #25333B),
+      "bg-muted": light-dark(#CBDCE6, #32444F),
+      "border": light-dark(#6C828F, #8EC5EB),
+      "focus-ring": light-dark(rgb(27 38 44 / 42%), rgb(187 225 250 / 50%)),
+      "contrast": light-dark(#FFFFFF, #1B262C)
+    )
+  ),
+
+  $theme-bgs: (
+    "body": light-dark(#FFFFFF, #1B262C),
+    "1": light-dark(#F4FAFE, #212E35),
+    "2": light-dark(#E5F3FC, #283840),
+    "3": light-dark(#BBE1FA, #31454F),
+    "4": light-dark(#8FC9F0, #3B5360)
+  ),
+
+  $theme-fgs: (
+    "body": light-dark(#1B262C, #EBF6FD),
+    "1": light-dark(#24353E, #CFE8F9),
+    "2": light-dark(#3E5360, #A8D4F2),
+    "3": light-dark(#5E7583, #7EA7C2),
+    "4": light-dark(#869BA8, #5C7B8F)
+  ),
+
+  $theme-borders: (
+    "body": light-dark(#CBE2F2, #2F414B),
+    "muted": light-dark(#E0EFF9, #273740),
+    "subtle": light-dark(#EBF5FC, #233139),
+    "emphasized": light-dark(#3282B8, #539ED0)
+  )
+);
+
+// Generate Bootstrap 6 semantic theme utility classes (.theme-primary, .theme-secondary, etc.)
+@include bootstrap.generate-theme-classes();
+
+// Design-system refinements scoped to @layer custom so Bootstrap utility classes retain priority
+@layer custom {
+  html,
+  body {
+    font-family: var(--body-font-family);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    color: var(--fg-body);
+    background-color: var(--bg-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .table {
+    font-variant-numeric: tabular-nums;
+  }
+
+  h1, h2, h3, h4, h5, h6,
+  .h1, .h2, .h3, .h4, .h5, .h6 {
+    font-family: var(--heading-font-family);
+    letter-spacing: -0.02em;
+  }
+
+  // Ensure smooth focus and brand polish on cards and badges
+  .card {
+    --card-box-shadow: var(--box-shadow-xs);
+  }
+
+  .ocean-app-shell {
+    min-height: 100vh;
+
+    @media (min-width: 992px) {
+      height: 100vh;
+      overflow: hidden;
+    }
+  }
+
+  .ocean-app-body {
+    @media (min-width: 992px) {
+      min-height: 0;
+      overflow: hidden;
+    }
+  }
+
+  .ocean-app-main {
+    @media (min-width: 992px) {
+      min-height: 0;
+      overflow: hidden;
+    }
+  }
+
+  .ocean-app-content {
+    @media (min-width: 992px) {
+      min-height: 0;
+      overflow-y: auto;
+    }
+  }
+
+  .ocean-sidebar-flush {
+    width: 100%;
+    border-bottom: 1px solid var(--sidebar-divider, var(--border-color));
+
+    @media (min-width: 992px) {
+      width: 16.5rem;
+      height: 100%;
+      overflow: hidden;
+      border-bottom: 0;
+      border-right: 1px solid var(--sidebar-divider, var(--border-color));
+      transition: width 180ms cubic-bezier(0.2, 0, 0, 1);
+
+      &.ocean-sidebar-collapsed {
+        width: 4.5rem;
+      }
+    }
+  }
+
+  .ocean-sidebar-scroll {
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+
+  .ocean-sidebar-toggle {
+    transition: background-color 140ms ease, color 140ms ease;
+
+    &:hover {
+      background-color: var(--sidebar-toggle-hover-bg, rgb(187 225 250 / 12%));
+    }
+  }
+
+  .breadcrumb {
+    --breadcrumb-font-size: 0.8125rem;
+    --breadcrumb-link-padding-x: 0.4375rem;
+    --breadcrumb-link-padding-y: 0.125rem;
+    --breadcrumb-divider-margin-x: 0.125rem;
+    --breadcrumb-divider-width: 0.3125rem;
+    --breadcrumb-divider-height: 0.625rem;
+
+    .breadcrumb-link {
+      min-height: 1.5rem;
+    }
+
+    &.breadcrumb-sm {
+      --breadcrumb-font-size: 0.75rem;
+      --breadcrumb-link-padding-x: 0.3125rem;
+      --breadcrumb-link-padding-y: 0.0625rem;
+      --breadcrumb-divider-margin-x: 0.0625rem;
+
+      .breadcrumb-link {
+        min-height: 1.25rem;
+      }
+
+      .breadcrumb-item:first-child .breadcrumb-link {
+        margin-left: -0.3125rem;
+      }
+    }
+  }
+
+  .ocean-search-input {
+    width: 100%;
+    max-width: 100%;
+
+    @media (min-width: 576px) {
+      width: auto;
+      min-width: 13.5rem;
+    }
+  }
+
+  // Propagate curated text size tokens cleanly to AG Grid containers
+  .ag-root-wrapper {
+    --ag-font-size: var(--body-font-size);
+  }
+}

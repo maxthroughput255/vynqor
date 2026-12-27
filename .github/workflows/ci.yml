@@ -1,0 +1,38 @@
+name: Vynqor CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  backend-dotnet:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+      - name: Restore, Build & Run xUnit Tests
+        run: dotnet test api/HrmsApi.slnx --configuration Release
+
+  frontend-react-storybook:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+      - run: npm ci
+      - name: Check Bootstrap 6 Syntax (Zero BS5 Classes)
+        run: |
+          if grep -rnE '\b(col|flex|d|p|px|py|m|mx|my)-(xs|sm|md|lg|xl|2xl)-' storybook/src ui/src; then
+            echo "Found forbidden Bootstrap 5 responsive classes!"
+            exit 1
+          fi
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build:ui
+      - run: npm run build:storybook
