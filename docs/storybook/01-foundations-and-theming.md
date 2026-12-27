@@ -23,3 +23,8 @@ Story ID: `components-fontpicker--dropdown-with-live-preview` · Source: [FontPi
 Story ID: `tokens-controls-textsizepicker--curated-preset-cards` · Source: [TextSizePicker.tsx](../../storybook/src/components/TextSizePicker/TextSizePicker.tsx)
 
 ![Text Size Picker](../screenshots/storybook/01-foundations/text-size-picker.png)
+
+## Outlook-Style Header Themes (`Foundations/Navbar Theme Picker`)
+Story ID: `foundations-navbar-theme-picker--interactive-seasonal-gallery` · Source: [NavbarThemePicker.tsx](../../storybook/src/components/NavbarThemePicker/NavbarThemePicker.tsx)
+
+![Navbar Theme Picker](../screenshots/storybook/01-foundations/navbar-theme-picker.png)

@@ -18,6 +18,7 @@
 ### 2.2 Workspace Personalization (`/appearance`)
 - **Color Mode**: Instant Dark / Light mode toggle (`data-bs-theme`, synced across Redux `uiSlice` & `localStorage`), including AG Grid dark-mode compliance (`ag-theme-quartz` / `--ag-*` tokens) and Storybook CSS variables (`--bg-body`, `--fg-1..3`, `--border-color`).
 - **Color Hunt Palettes (`ColorPalettePicker`)**: Switchable curated palettes harmonized with Vynqor oceanic blues (`OceanSlate` + 7 companion palettes) that dynamically update CSS `--ds-primary` / accent tokens.
+- **Seasonal Top Navbar Header Themes (`NavbarThemePicker`)**: Outlook-style header banner gallery (`Brand Solid`, `Winter Holiday`, `Festival of Lights`, `Midnight Celebration`, `Northern Aurora`, `Autumn Canopy`, `Spring Blossom`, `Geometric Blueprint`, plus custom banner image upload/URL with auto contrast scrim).
 - **Typography Picker (`FontPicker`)**: 15 curated SaaS fonts (`AlbertSans`, `Inter`, `Roboto`, `Teachers`, `Ubuntu`, `Urbanist`, `Pacifico`, `Manrope`, `SpaceGrotesk`, `Questrial`, `Orbitron`, `Honk`, `Mulish`, `Outfit`, `GoogleSansFlex`) defaulted to `Inter`.
 - **SaaS Readability Scale (`TextSizePicker`)**: 3 calibrated readability sizes (`Compact`, `Standard`, `Comfortable`) updating root body & heading typography cleanly.
 
@@ -33,6 +34,9 @@
 ### Appearance, Typography & Palettes — Light vs Dark Mode (`/appearance`)
 ![Appearance Light Mode](../screenshots/14-design-system/appearance-light.png)
 ![Appearance Dark Mode](../screenshots/14-design-system/appearance-dark.png)
+
+### Seasonal Top Navbar Header Vibe (`/appearance` → `Winter Holiday`)
+![Seasonal Header Navbar](../screenshots/14-design-system/seasonal-navbar-christmas.png)
 
 ### Global Command Palette (`Ctrl+K`)
 ![Command Palette](../screenshots/14-design-system/command-palette.png)

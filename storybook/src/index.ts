@@ -29,12 +29,26 @@ export {
   type PaletteSurfaceMode,
   type ColorPaletteMeta,
 } from './tokens/palettes';
+export {
+  NAVBAR_THEME_KEYS,
+  NAVBAR_THEME_CATALOG,
+  isValidNavbarThemeKey,
+  getNavbarThemeMeta,
+  buildNavbarHeaderStyle,
+  type NavbarThemeKey,
+  type NavbarThemeCategory,
+  type NavbarThemeMeta,
+} from './tokens/navbarThemes';
 export { FontPicker, type FontPickerProps } from './components/FontPicker/FontPicker';
 export { TextSizePicker, type TextSizePickerProps } from './components/TextSizePicker/TextSizePicker';
 export {
   ColorPalettePicker,
   type ColorPalettePickerProps,
 } from './components/ColorPalettePicker/ColorPalettePicker';
+export {
+  NavbarThemePicker,
+  type NavbarThemePickerProps,
+} from './components/NavbarThemePicker/NavbarThemePicker';
 export {
   PolicyRuleBuilder,
   validateExpressionSyntax,

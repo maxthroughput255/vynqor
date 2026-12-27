@@ -1,6 +1,8 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import uiReducer, {
   setFontKey,
+  setNavbarImageUrl,
+  setNavbarTheme,
   setPaletteKey,
   setSection,
   setSidebarCollapsed,
@@ -38,11 +40,17 @@ describe('uiSlice', () => {
     const withFont = uiReducer(next, setFontKey('Manrope'));
     const withTextSize = uiReducer(withFont, setTextSize('comfortable'));
     const withPalette = uiReducer(withTextSize, setPaletteKey('CorporateAzure'));
+    const withNavbarTheme = uiReducer(withPalette, setNavbarTheme('christmas'));
+    const withNavbarImg = uiReducer(withNavbarTheme, setNavbarImageUrl('https://example.com/holiday.jpg'));
 
     expect(withPalette.section).toBe('assets');
     expect(withPalette.fontKey).toBe('Manrope');
     expect(withPalette.textSize).toBe('comfortable');
     expect(window.localStorage.getItem('oceanhr.ui.textSize')).toBe('comfortable');
     expect(withPalette.paletteKey).toBe('CorporateAzure');
+    expect(withNavbarTheme.navbarTheme).toBe('christmas');
+    expect(window.localStorage.getItem('oceanhr.ui.navbarTheme')).toBe('christmas');
+    expect(withNavbarImg.navbarImageUrl).toBe('https://example.com/holiday.jpg');
+    expect(window.localStorage.getItem('oceanhr.ui.navbarImageUrl')).toBe('https://example.com/holiday.jpg');
   });
 });

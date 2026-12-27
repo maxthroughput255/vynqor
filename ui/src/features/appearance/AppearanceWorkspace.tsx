@@ -3,15 +3,25 @@ import {
   Card,
   ColorPalettePicker,
   FontPicker,
+  NavbarThemePicker,
   Switch,
   TextSizePicker,
 } from '@oceanslate/ui';
 import { useAppDispatch, useAppSelector } from '../../store/hooks';
-import { setFontKey, setPaletteKey, setTextSize, toggleTheme } from '../../store/uiSlice';
+import {
+  setFontKey,
+  setNavbarImageUrl,
+  setNavbarTheme,
+  setPaletteKey,
+  setTextSize,
+  toggleTheme,
+} from '../../store/uiSlice';
 
 export function AppearanceWorkspace() {
   const dispatch = useAppDispatch();
-  const { theme, fontKey, textSize, paletteKey } = useAppSelector((s) => s.ui);
+  const { theme, fontKey, textSize, paletteKey, navbarTheme, navbarImageUrl } = useAppSelector(
+    (s) => s.ui
+  );
 
   return (
     <div className="d-flex flex-column gap-4">
@@ -30,6 +40,18 @@ export function AppearanceWorkspace() {
             Active: {theme === 'dark' ? 'Dark Mode' : 'Light Mode'}
           </Badge>
         </div>
+      </Card>
+
+      <Card
+        title="Header Banner & Seasonal Vibe"
+        subtitle="Give your top workspace bar a festive seasonal backdrop, nature aurora, or custom banner photo"
+      >
+        <NavbarThemePicker
+          value={navbarTheme}
+          customImageUrl={navbarImageUrl}
+          onChange={(k) => dispatch(setNavbarTheme(k))}
+          onCustomImageChange={(url) => dispatch(setNavbarImageUrl(url))}
+        />
       </Card>
 
       <Card

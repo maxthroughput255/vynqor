@@ -56,3 +56,38 @@ export const SurfaceTones: Story = {
     </div>
   ),
 };
+
+export const SeasonalHeaderThemes: Story = {
+  render: () => (
+    <div className="d-flex flex-column gap-3">
+      <Navbar
+        brand="Vynqor · Winter Holiday"
+        links={defaultLinks}
+        tone="primary"
+        headerTheme="christmas"
+        actions={<Avatar size="sm" initials="ER" tone="secondary" status="online" />}
+      />
+      <Navbar
+        brand="Vynqor · Festival of Lights"
+        links={defaultLinks}
+        tone="primary"
+        headerTheme="diwali"
+        actions={<Avatar size="sm" initials="RD" tone="secondary" status="online" />}
+      />
+      <Navbar
+        brand="Vynqor · Northern Aurora"
+        links={defaultLinks}
+        tone="primary"
+        headerTheme="aurora"
+        actions={<Avatar size="sm" initials="AK" tone="secondary" status="online" />}
+      />
+      <Navbar
+        brand="Vynqor · Geometric Blueprint"
+        links={defaultLinks}
+        tone="primary"
+        headerTheme="geometric"
+        actions={<Avatar size="sm" initials="NB" tone="secondary" status="online" />}
+      />
+    </div>
+  ),
+};

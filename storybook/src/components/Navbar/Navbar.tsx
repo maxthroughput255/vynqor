@@ -1,5 +1,9 @@
 import React from 'react';
 import { Menu } from 'lucide-react';
+import {
+  buildNavbarHeaderStyle,
+  type NavbarThemeKey,
+} from '../../tokens/navbarThemes';
 import { cn } from '../../utils/cn';
 
 export interface NavLinkItem {
@@ -32,6 +36,10 @@ export interface NavbarProps {
   menuLabel?: string;
   /** Optional click handler for nav links */
   onNavigate?: (href: string, e: React.MouseEvent<HTMLAnchorElement>) => void;
+  /** Curated Outlook-style seasonal or architectural header banner theme */
+  headerTheme?: NavbarThemeKey;
+  /** Custom banner image URL or data URI rendered behind a contrast scrim */
+  headerImageUrl?: string | null;
   className?: string;
 }
 
@@ -46,11 +54,14 @@ export const Navbar: React.FC<NavbarProps> = ({
   onMenuClick,
   menuLabel = 'Open navigation menu',
   onNavigate,
+  headerTheme = 'default',
+  headerImageUrl = null,
   className,
 }) => {
-  const isDarkSurface = tone === 'primary' || tone === 'inverse';
+  const customBannerStyle = buildNavbarHeaderStyle(headerTheme, headerImageUrl);
+  const isDarkSurface = tone === 'primary' || tone === 'inverse' || Boolean(customBannerStyle);
 
-  const surfaceStyle: React.CSSProperties =
+  const baseSurfaceStyle: React.CSSProperties =
     tone === 'primary'
       ? {
           backgroundColor: 'var(--ds-primary, #0F4C75)',
@@ -67,6 +78,15 @@ export const Navbar: React.FC<NavbarProps> = ({
             borderBottom: '1px solid var(--border-color)',
             ...(flush ? { backgroundColor: 'var(--bg-1)', minHeight: '3.75rem' } : {}),
           };
+
+  const surfaceStyle: React.CSSProperties = customBannerStyle
+    ? {
+        ...baseSurfaceStyle,
+        ...customBannerStyle,
+        borderBottom: '1px solid rgba(255, 255, 255, 0.16)',
+        ...(flush ? { minHeight: '3.75rem' } : {}),
+      }
+    : baseSurfaceStyle;
 
   return (
     <nav

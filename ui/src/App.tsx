@@ -294,8 +294,18 @@ export function App() {
   const dispatch = useAppDispatch();
   const location = useLocation();
   const navigate = useNavigate();
-  const { section, theme, fontKey, textSize, paletteKey, sidebarCollapsed, inspectedEmployeeId, toast } =
-    useAppSelector((s) => s.ui);
+  const {
+    section,
+    theme,
+    fontKey,
+    textSize,
+    paletteKey,
+    navbarTheme,
+    navbarImageUrl,
+    sidebarCollapsed,
+    inspectedEmployeeId,
+    toast,
+  } = useAppSelector((s) => s.ui);
   const { accessToken, user: currentUser, platformReturnSession } = useAppSelector((s) => s.auth);
   const activePaletteMeta = useMemo(() => getColorPaletteMeta(paletteKey), [paletteKey]);
   const activeTextSizeMeta = useMemo(() => getTextSizeMeta(textSize), [textSize]);
@@ -2642,6 +2652,8 @@ export function App() {
       <header className="sticky-top flex-shrink-0">
         <Navbar
           flush
+          headerTheme={navbarTheme}
+          headerImageUrl={navbarImageUrl}
           onMenuClick={() => setMobileNavOpen(true)}
           menuLabel="Open HRMS navigation"
           brand={
