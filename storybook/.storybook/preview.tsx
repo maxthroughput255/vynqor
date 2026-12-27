@@ -33,7 +33,7 @@ const preview: Preview = {
       description: 'Design system font family',
       toolbar: {
         title: 'Font',
-        icon: 'typography',
+        icon: 'type',
         items: FONT_CATALOG.map((f) => ({
           value: f.key,
           title: `${f.name} (${f.category})`,
